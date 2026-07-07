@@ -32,7 +32,7 @@ Target device: **Google Pixel 7 Pro** (works on any Android 8.0+ device).
 | UI               | Jetpack Compose (BOM 2025.12.00)    | Declarative; a button grid is trivial and scalable |
 | Architecture     | MVVM + repository + player seam     | Keeps logic Android-free and unit-testable |
 | One-shot audio   | `SoundPool`                         | Low latency, overlapping playback |
-| Looping audio    | `MediaPlayer`                       | Streams longer tracks; multiple loops |
+| Looping audio    | `SoundPool` (loop = -1)             | Gapless in-memory loop (no cut at the seam) |
 | Build            | AGP 8.11.1 / Gradle 8.13            | Stable, builds in current Android Studio |
 | Tests            | JUnit4 + Compose UI test            | Fast JVM logic tests + on-device UI test |
 
@@ -53,8 +53,8 @@ be tested on a plain JVM in milliseconds:
                 │ SoundRepository (iface)    │ SoundPlayer (iface)
         ┌───────▼─────────┐        ┌─────────▼──────────────────────┐
   DATA  │ DefaultSound-   │  PLAYER│ CompositeSoundPlayer            │
-        │ Repository      │        │   ├─ SoundPoolPlayer (one-shot) │
-        │ (the catalog)   │        │   └─ MediaPlayerLooper (loops)  │
+        │ Repository      │        │   ├─ SoundPool: 1-shots+loops   │
+        │ (the catalog)   │        │   └─ MediaPlayer: single plays  │
         └───────┬─────────┘        └────────────────────────────────┘
                 │ returns
         ┌───────▼──────────────────────────────┐
@@ -153,9 +153,9 @@ then the smallest code to make it pass, then tidy up.
    loop state alone (for every sound type); the separate loop toggle flips both the
    player and the `loopingIds` set; two loops coexist; Stop All clears everything;
    filtering the view never stops an active loop.
-5. **Real players.** `SoundPoolPlayer` (one-shots) and `MediaPlayerLooper` (loops),
-   composed by `CompositeSoundPlayer` — swapped in behind the same interface the tests
-   used, so no logic changed.
+5. **Real players.** `SoundPoolPlayer` (one-shots *and* gapless loops) and
+   `MediaPlayerOneShot` (single plays of any length), composed by `CompositeSoundPlayer`
+   — swapped in behind the same interface the tests used, so no logic changed.
 6. **UI.** `SoundboardScreen` (a responsive `LazyVerticalGrid` grouped by section) and
    `SoundButton`, verified by a Compose UI test.
 7. **Wire-up.** `MainActivity` builds the graph by hand and hosts Compose.
@@ -174,15 +174,30 @@ then the smallest code to make it pass, then tidy up.
   `R.raw.*` int, so the whole domain + ViewModel run in plain JUnit without Robolectric.
   The `player` layer resolves the name to a real resource id at play time.
 - **One place to grow.** New sounds live in one list; new sections in one enum.
-- **Right tool per job.** `SoundPool` for snappy overlapping SFX, `MediaPlayer` for
-  long loops — both behind `SoundPlayer` so callers don't care which is used.
+- **Right tool per job, and gapless loops.** `SoundPool` plays snappy overlapping
+  one-shots *and* loops the loopable sounds — it repeats an in-memory PCM buffer with no
+  gap at the loop point. (`MediaPlayer.isLooping` was avoided precisely because it
+  restarts the track and leaves an audible cut.) Tapping a loopable tile to play it
+  *once* uses `MediaPlayer`, which streams and so handles tracks of any length. All of
+  this sits behind the `SoundPlayer` interface, so callers don't care which is used.
+  - *Caveat:* `SoundPool` keeps loop samples in memory (~1 MB decoded ceiling — roughly
+    20 s of mono 22 kHz audio, less for long stereo tracks). That's ideal for loopable
+    ambience/music, but for looping a multi-minute track seamlessly, swap the loop path
+    for Media3 **ExoPlayer** (gapless playlist repeat). The interface makes that a
+    one-class change.
+- **Seamless loop audio.** The bundled loop files are generated so their end
+  cross-fades into their start (a loop wrap), so there's no click even before the player
+  loops them. Keep this in mind when replacing them: a loop file should itself be
+  loop-clean (matched, ideally zero-crossing, endpoints).
 - **No rotation leaks.** The audio player is created inside the ViewModel factory
   (once) and released in `onCleared()`.
 
 ### Possible next steps
 - Per-sound and master volume sliders (persisted).
 - Load the catalog from a JSON manifest in `assets/` (drop a sound pack, no recompile).
-- Favourites / custom boards; search; fade-in/out on loops.
+- Favourites / custom boards; fade-in/out on loops.
+- Media3 **ExoPlayer** loop path for seamless looping of very long (multi-minute) tracks
+  that exceed `SoundPool`'s in-memory limit.
 - Replace `getIdentifier` lookups with a generated name→resId map for large catalogs.
 
 ---

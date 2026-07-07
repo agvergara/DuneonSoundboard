@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
-   Backup rules for Android 11 (API 30) and lower.
-   The app has no user data to back up yet; this file is declared so the
-   backup behaviour is explicit rather than implicit. Add <include>/<exclude>
-   entries here when persistence (e.g. favourites, volume) is introduced.
--->
-<full-backup-content />
