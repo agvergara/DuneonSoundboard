@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="deep_ink">#17130E</color>
+    <color name="ember">#E0912F</color>
+    <color name="ic_launcher_background">#241D15</color>
+    <color name="ink_surface">#241D15</color>
+    <string name="app_name">Dungeon Soundboard</string>
+    <style name="Theme.DungeonSoundboard" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/deep_ink</item>
+        <item name="android:statusBarColor">@color/ink_surface</item>
+        <item name="android:navigationBarColor">@color/deep_ink</item>
+    </style>
+</resources>

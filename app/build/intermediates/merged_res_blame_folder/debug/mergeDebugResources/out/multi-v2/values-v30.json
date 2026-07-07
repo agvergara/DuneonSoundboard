@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.dungeonsound.soundboard.app-mergeDebugResources-41:/values-v30/values-v30.xml",
+            "map": [
+                {
+                    "source": "/Users/antonio/.gradle/caches/8.13/transforms/61e167605df5b2f44df1ede4daedc00d/transformed/material3/res/values-v30/values-v30.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "72",
+                        "endOffsets": "123"
+                    }
+                }
+            ]
+        }
+    ]
+}

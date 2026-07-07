@@ -1,0 +1,82 @@
+[
+    {
+        "merged": "com.dungeonsound.soundboard.app-debug-43:/xml_backup_rules.xml.flat",
+        "source": "com.dungeonsound.soundboard.app-main-45:/xml/backup_rules.xml"
+    },
+    {
+        "merged": "com.dungeonsound.soundboard.app-debug-43:/raw_zombie_groan.wav.flat",
+        "source": "com.dungeonsound.soundboard.app-main-45:/raw/zombie_groan.wav"
+    },
+    {
+        "merged": "com.dungeonsound.soundboard.app-debug-43:/raw_shield_block.wav.flat",
+        "source": "com.dungeonsound.soundboard.app-main-45:/raw/shield_block.wav"
+    },
+    {
+        "merged": "com.dungeonsound.soundboard.app-debug-43:/raw_dragon_roar.wav.flat",
+        "source": "com.dungeonsound.soundboard.app-main-45:/raw/dragon_roar.wav"
+    },
+    {
+        "merged": "com.dungeonsound.soundboard.app-debug-43:/raw_tavern_music.wav.flat",
+        "source": "com.dungeonsound.soundboard.app-main-45:/raw/tavern_music.wav"
+    },
+    {
+        "merged": "com.dungeonsound.soundboard.app-debug-43:/raw_arrow_shot.wav.flat",
+        "source": "com.dungeonsound.soundboard.app-main-45:/raw/arrow_shot.wav"
+    },
+    {
+        "merged": "com.dungeonsound.soundboard.app-debug-43:/raw_spell_cast.wav.flat",
+        "source": "com.dungeonsound.soundboard.app-main-45:/raw/spell_cast.wav"
+    },
+    {
+        "merged": "com.dungeonsound.soundboard.app-debug-43:/raw_wolf_howl.wav.flat",
+        "source": "com.dungeonsound.soundboard.app-main-45:/raw/wolf_howl.wav"
+    },
+    {
+        "merged": "com.dungeonsound.soundboard.app-debug-43:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.dungeonsound.soundboard.app-main-45:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.dungeonsound.soundboard.app-debug-43:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.dungeonsound.soundboard.app-main-45:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "com.dungeonsound.soundboard.app-debug-43:/raw_rain.wav.flat",
+        "source": "com.dungeonsound.soundboard.app-main-45:/raw/rain.wav"
+    },
+    {
+        "merged": "com.dungeonsound.soundboard.app-debug-43:/xml_data_extraction_rules.xml.flat",
+        "source": "com.dungeonsound.soundboard.app-main-45:/xml/data_extraction_rules.xml"
+    },
+    {
+        "merged": "com.dungeonsound.soundboard.app-debug-43:/raw_battle_music.wav.flat",
+        "source": "com.dungeonsound.soundboard.app-main-45:/raw/battle_music.wav"
+    },
+    {
+        "merged": "com.dungeonsound.soundboard.app-debug-43:/raw_cave_drips.wav.flat",
+        "source": "com.dungeonsound.soundboard.app-main-45:/raw/cave_drips.wav"
+    },
+    {
+        "merged": "com.dungeonsound.soundboard.app-debug-43:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.dungeonsound.soundboard.app-main-45:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "com.dungeonsound.soundboard.app-debug-43:/raw_sword_clash.wav.flat",
+        "source": "com.dungeonsound.soundboard.app-main-45:/raw/sword_clash.wav"
+    },
+    {
+        "merged": "com.dungeonsound.soundboard.app-debug-43:/raw_campfire.wav.flat",
+        "source": "com.dungeonsound.soundboard.app-main-45:/raw/campfire.wav"
+    },
+    {
+        "merged": "com.dungeonsound.soundboard.app-debug-43:/raw_goblin_snarl.wav.flat",
+        "source": "com.dungeonsound.soundboard.app-main-45:/raw/goblin_snarl.wav"
+    },
+    {
+        "merged": "com.dungeonsound.soundboard.app-debug-43:/raw_critical_hit.wav.flat",
+        "source": "com.dungeonsound.soundboard.app-main-45:/raw/critical_hit.wav"
+    },
+    {
+        "merged": "com.dungeonsound.soundboard.app-debug-43:/raw_tavern_chatter.wav.flat",
+        "source": "com.dungeonsound.soundboard.app-main-45:/raw/tavern_chatter.wav"
+    }
+]
